@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#06402b">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta property="og:type" content="website">
+<meta property="og:title" content="7ayya – Épargnez à 7,68% net* + avantage fiscal">
+<meta property="og:description" content="Le meilleur taux de placement en Tunisie, exonéré de retenue à la source. Consultez votre offre sans engagement avec Shiri Fares Hamza.">
+<link rel="preload" as="image" href="Images/hero-520.jpg" imagesrcset="Images/hero-520.jpg 520w, Images/hero-880.jpg 880w" imagesizes="(max-width:900px) 90vw, 480px" fetchpriority="high">
+<title>7ayya – Votre Épargne Vie | Shiri Fares Hamza</title>
+<meta name="description" content="7ayya, l'assurance épargne vie au meilleur taux net en Tunisie : 7,68% net en 2025 + avantage fiscal. Consultez votre offre sans engagement avant le 20/12/2026.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --green-900:#06402b;
+    --green-800:#0a5236;
+    --green-700:#0e6643;
+    --green-600:#137a50;
+    --lime:#c2d62e;
+    --lime-light:#dbe96a;
+    --white:#ffffff;
+    --ink:#0f2a1e;
+    --muted:#5b6f64;
+    --silver:#eef1f0;
+    --radius:22px;
+    --wa:#25d366;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"Poppins",system-ui,sans-serif;color:var(--ink);background:var(--white);line-height:1.6;overflow-x:hidden}
+  img{max-width:100%;display:block}
+  a{color:inherit}
+  .container{width:min(1140px,100% - 32px);margin-inline:auto}
+
+  /* ---------- Top bar ---------- */
+  .topbar{display:flex;align-items:center;justify-content:center;gap:12px;background:var(--lime);color:var(--green-900);text-decoration:none;font-weight:600;font-size:.88rem;padding:7px 12px;line-height:1.3}
+  .topbar strong{font-weight:800}
+  .tb-short{display:none}
+  .tb-cd{flex-shrink:0;background:var(--green-900);color:var(--lime);border-radius:999px;padding:3px 10px;font-size:.8rem;white-space:nowrap}
+  .tb-cd b{font-variant-numeric:tabular-nums;font-weight:700}
+  @media (max-width:760px){
+    .tb-long{display:none}
+    .tb-short{display:inline;white-space:nowrap}
+    .topbar{font-size:.78rem;gap:8px;padding:6px 10px}
+    .tb-cd{font-size:.74rem;padding:3px 8px}
+  }
+  @media (max-width:350px){ .tb-short{display:none} }
+
+  /* ---------- Header ---------- */
+  header{position:sticky;top:0;z-index:50;background:rgba(6,64,43,.92);backdrop-filter:blur(10px)}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:800;font-size:1.5rem;letter-spacing:-.5px}
+  .brand .wallet{width:38px;height:30px;background:var(--lime);border-radius:8px;position:relative}
+  .brand .wallet::after{content:"";position:absolute;right:-4px;top:9px;width:14px;height:12px;background:var(--lime);border:3px solid var(--green-900);border-radius:4px}
+  .brand small{display:block;font-size:.72rem;font-weight:500;color:var(--lime-light);letter-spacing:0;margin-top:-6px}
+
+  /* ---------- Buttons ---------- */
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;font-family:inherit;font-weight:700;text-decoration:none;border-radius:999px;transition:transform .2s, box-shadow .2s, background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-lime{background:var(--lime);color:var(--green-900);padding:16px 30px;font-size:1.05rem;box-shadow:0 10px 30px rgba(194,214,46,.35)}
+  .btn-lime:hover{background:var(--lime-light);box-shadow:0 14px 36px rgba(194,214,46,.5)}
+  .btn-small{padding:10px 20px;font-size:.9rem}
+  .btn svg{width:22px;height:22px;flex-shrink:0}
+  .pulse{animation:pulse 2.2s infinite}
+  @keyframes pulse{0%{box-shadow:0 0 0 0 rgba(194,214,46,.7)}70%{box-shadow:0 0 0 18px rgba(194,214,46,0)}100%{box-shadow:0 0 0 0 rgba(194,214,46,0)}}
+
+  /* ---------- Hero ---------- */
+  .hero{background:radial-gradient(ellipse at 80% 0%, var(--green-600) 0%, transparent 55%),linear-gradient(160deg,var(--green-800),var(--green-900));color:var(--white);padding:64px 0 90px;position:relative;overflow:hidden}
+  .hero::before{content:"";position:absolute;width:520px;height:520px;border-radius:50%;background:rgba(194,214,46,.08);left:-180px;bottom:-260px}
+  .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;position:relative}
+  .badge{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--lime);color:var(--white);border-radius:999px;padding:6px 16px;font-size:.85rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+  .badge span{color:var(--lime)}
+  .hero h1{font-size:clamp(2rem,4.4vw,3.3rem);line-height:1.12;font-weight:800;margin:20px 0 10px;letter-spacing:-1px}
+  .hero h1 em{font-style:normal;color:var(--lime)}
+  .rate{display:flex;align-items:flex-end;gap:14px;margin:18px 0 6px;flex-wrap:wrap}
+  .rate .big{font-size:clamp(4rem,10vw,6.6rem);font-weight:800;color:var(--lime);line-height:.9;letter-spacing:-3px}
+  .rate .big sup{font-size:.35em;vertical-align:top;letter-spacing:0}
+  .rate .lbl{font-weight:700;font-size:1.15rem;line-height:1.25;padding-bottom:8px}
+  .rate .lbl span{display:block;color:var(--lime-light);font-weight:500;font-size:.95rem}
+  .hero p.lead{font-size:1.08rem;opacity:.92;max-width:540px;margin:14px 0 28px}
+  .hero-ctas{display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .no-commit{font-size:.9rem;opacity:.85;display:flex;align-items:center;gap:6px}
+  .no-commit::before{content:"✓";color:var(--lime);font-weight:800}
+  .hero-visual{position:relative}
+  .hero-visual img{border-radius:var(--radius);box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(2deg);border:4px solid rgba(194,214,46,.5)}
+  .award{position:absolute;left:-22px;bottom:30px;background:var(--white);color:var(--green-900);border-radius:16px;padding:12px 16px;font-weight:700;font-size:.85rem;box-shadow:0 14px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;transform:rotate(-3deg)}
+  .award b{background:#d6202a;color:#fff;border-radius:8px;padding:6px 8px;font-size:.7rem;line-height:1.1;text-align:center}
+
+  /* ---------- Slogan band ---------- */
+  .slogan{background:var(--lime);color:var(--green-900);padding:28px 0;text-align:center;position:relative;margin-top:-34px;z-index:2;width:min(1000px,100% - 32px);margin-inline:auto;border-radius:var(--radius);box-shadow:0 18px 40px rgba(6,64,43,.25)}
+  .slogan p{font-size:clamp(1.15rem,2.6vw,1.6rem);font-weight:800;line-height:1.3;padding:0 16px}
+  .slogan p span{font-weight:500;display:block;font-size:.65em;margin-top:4px}
+
+  /* ---------- Sections ---------- */
+  section{padding:84px 0}
+  .eyebrow{color:var(--green-600);font-weight:700;text-transform:uppercase;letter-spacing:1.5px;font-size:.85rem}
+  h2{font-size:clamp(1.7rem,3.4vw,2.5rem);line-height:1.2;font-weight:800;color:var(--green-900);margin:8px 0 14px;letter-spacing:-.5px}
+  .section-head{text-align:center;max-width:720px;margin:0 auto 50px}
+  .section-head p{color:var(--muted)}
+
+  /* Avantages */
+  .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+  .card{background:var(--silver);border-radius:var(--radius);padding:34px 28px;position:relative;overflow:hidden;transition:transform .25s, box-shadow .25s}
+  .card:hover{transform:translateY(-6px);box-shadow:0 20px 40px rgba(6,64,43,.14)}
+  .card .num{position:absolute;right:18px;top:6px;font-size:4.5rem;font-weight:800;color:rgba(14,102,67,.08)}
+  .icon{width:60px;height:60px;border-radius:16px;background:var(--green-700);display:grid;place-items:center;margin-bottom:20px}
+  .icon svg{width:30px;height:30px;stroke:var(--lime);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  .card h3{font-size:1.25rem;color:var(--green-900);margin-bottom:10px;line-height:1.3}
+  .card p{color:var(--muted);font-size:.97rem}
+  .card .tag{display:inline-block;margin-top:14px;background:var(--lime);color:var(--green-900);font-weight:700;font-size:.8rem;padding:4px 12px;border-radius:999px}
+
+  /* Comparaison */
+  .compare{background:linear-gradient(180deg,#f6f8f7,#e9eeec)}
+  .compare-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+  .compare-grid img{border-radius:var(--radius);box-shadow:0 24px 50px rgba(6,64,43,.2)}
+  .bars{margin:26px 0 18px;display:grid;gap:18px}
+  .bar-row .bar-label{display:flex;justify-content:space-between;font-weight:600;font-size:.95rem;margin-bottom:6px}
+  .bar{height:46px;border-radius:12px;background:#d9e0dc;overflow:hidden;position:relative}
+  .bar i{display:flex;align-items:center;justify-content:flex-end;padding-right:14px;height:100%;border-radius:12px;font-style:normal;font-weight:700;color:#fff;width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+  .bar.us i{background:linear-gradient(90deg,var(--green-700),var(--green-600));}
+  .bar.us i b{color:var(--lime)}
+  .bar.them i{background:#9aa8a1}
+  .bar.them-net i{background:#b9c3be;color:var(--ink)}
+  .note{font-size:.85rem;color:var(--muted)}
+  .check-list{list-style:none;display:grid;gap:10px;margin-top:18px}
+  .check-list li{position:relative;padding-left:34px}
+  .check-list li::before{content:"✓";position:absolute;left:0;top:2px;width:24px;height:24px;border-radius:50%;background:var(--lime);color:var(--green-900);font-weight:800;display:grid;place-items:center;font-size:.8rem}
+
+  /* Objectifs */
+  .goals{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .goal{border:2px solid var(--silver);border-radius:var(--radius);padding:28px 24px;text-align:center;transition:border-color .2s, background .2s}
+  .goal:hover{border-color:var(--lime);background:#fbfdf0}
+  .goal .emoji{font-size:2.4rem;margin-bottom:10px}
+  .goal h4{color:var(--green-900);font-size:1.1rem;margin-bottom:6px}
+  .goal p{color:var(--muted);font-size:.93rem}
+
+  /* Offre / CTA */
+  .offer{background:radial-gradient(ellipse at 10% 100%, var(--green-600), transparent 50%),linear-gradient(150deg,var(--green-800),var(--green-900));color:var(--white)}
+  .offer-grid{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+  .offer h2{color:var(--white)}
+  .offer h2 em{font-style:normal;color:var(--lime)}
+  .countdown{display:flex;gap:12px;margin:24px 0}
+  .countdown div{background:rgba(255,255,255,.08);border:1px solid rgba(194,214,46,.4);border-radius:16px;padding:12px 6px;min-width:76px;text-align:center}
+  .countdown b{display:block;font-size:1.9rem;font-weight:800;color:var(--lime);line-height:1.1}
+  .countdown small{font-size:.75rem;opacity:.8;text-transform:uppercase;letter-spacing:1px}
+  .advisor{display:flex;align-items:center;gap:16px;margin-top:22px}
+  .avatar{width:62px;height:62px;border-radius:50%;background:var(--lime);color:var(--green-900);display:grid;place-items:center;font-weight:800;font-size:1.3rem;flex-shrink:0}
+  .advisor strong{display:block;font-size:1.1rem}
+  .advisor span{opacity:.8;font-size:.92rem}
+
+  .form-card{background:var(--white);color:var(--ink);border-radius:var(--radius);padding:34px 30px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+  .form-card h3{color:var(--green-900);font-size:1.35rem;line-height:1.3;margin-bottom:6px}
+  .form-card > p{color:var(--muted);font-size:.93rem;margin-bottom:20px}
+  .field{margin-bottom:14px}
+  .field label{display:block;font-weight:600;font-size:.88rem;margin-bottom:6px;color:var(--green-900)}
+  .field input,.field select{width:100%;padding:13px 14px;border:2px solid #dfe5e2;border-radius:12px;font-family:inherit;font-size:1rem;color:var(--ink);background:#fff;transition:border-color .2s}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--green-600)}
+  .btn-wa{width:100%;background:var(--wa);color:#fff;padding:17px 22px;font-size:1.05rem;margin-top:6px;box-shadow:0 12px 28px rgba(37,211,102,.35)}
+  .btn-wa:hover{background:#1ebe5a}
+  .reassure{display:flex;justify-content:center;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:.82rem;color:var(--muted)}
+  .reassure span::before{content:"✓ ";color:var(--green-600);font-weight:800}
+
+  /* ---------- Splash d'ouverture ---------- */
+  #splash{position:fixed;inset:0;z-index:100;background:radial-gradient(circle at 50% 40%,var(--green-600),var(--green-900) 70%);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fff;animation:splashOut .45s ease .95s forwards;pointer-events:none}
+  .sp-logo{display:flex;align-items:center;gap:14px;font-size:3rem;font-weight:800;letter-spacing:-1px;animation:popIn .55s cubic-bezier(.2,1.4,.4,1) both}
+  .sp-wallet{width:54px;height:42px;background:var(--lime);border-radius:10px;position:relative}
+  .sp-wallet::after{content:"";position:absolute;right:-5px;top:12px;width:20px;height:16px;background:var(--lime);border:4px solid var(--green-800);border-radius:5px}
+  .sp-sub{color:var(--lime-light);font-weight:600;margin-top:4px;animation:fadeUp .5s ease .2s both}
+  .sp-bar{width:140px;height:4px;border-radius:4px;background:rgba(255,255,255,.15);margin-top:22px;overflow:hidden}
+  .sp-bar i{display:block;height:100%;width:100%;background:var(--lime);transform-origin:left;animation:load .9s ease both}
+  @keyframes splashOut{to{opacity:0;visibility:hidden;transform:scale(1.06)}}
+  @keyframes popIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+  @keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+  @keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+  /* Entrée animée du contenu principal, juste après le splash */
+  .hero .badge,.hero h1,.hero .rate,.hero .lead,.hero .hero-ctas,.hero .hero-advisor{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
+  .hero .badge{animation-delay:1.05s}
+  .hero h1{animation-delay:1.15s}
+  .hero .rate{animation-delay:1.25s}
+  .hero .lead{animation-delay:1.35s}
+  .hero .hero-ctas{animation-delay:1.45s}
+  .hero .hero-advisor{animation-delay:1.55s}
+  .hero-visual{animation:heroImg .9s cubic-bezier(.2,.8,.2,1) 1.2s both}
+  @keyframes heroImg{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
+  .rate .big{display:inline-block;animation:glow 2.6s ease-in-out 2.2s infinite}
+  @keyframes glow{50%{text-shadow:0 0 28px rgba(194,214,46,.55)}}
+
+  /* Plein écran : la première vue remplit tout l'écran du téléphone */
+  .hero{min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);display:flex;align-items:center}
+  .hero > .container{width:min(1140px,100% - 32px)}
+  body{padding-bottom:env(safe-area-inset-bottom)}
+
+  /* Header advisor */
+  .nav-advisor{display:flex;align-items:center;gap:14px}
+  .nav-name{color:#fff;font-weight:700;font-size:.95rem;line-height:1.2;text-align:right}
+  .nav-name small{display:block;color:var(--lime-light);font-weight:500;font-size:.72rem}
+  .btn-wa-small{background:var(--wa);color:#fff;padding:9px 16px;font-size:.88rem}
+  .btn-wa-small svg{width:18px;height:18px}
+  .lbl-short{display:none}
+  @media (max-width:900px){ .lbl-long{display:none} .lbl-short{display:inline} }
+
+  /* Hero advisor */
+  .hero-advisor{display:flex;align-items:center;gap:14px;margin-top:26px;background:rgba(255,255,255,.08);border:1px solid rgba(194,214,46,.45);border-radius:18px;padding:14px 18px;max-width:540px}
+  .hero-advisor strong{display:block;font-size:1.15rem;color:var(--lime)}
+  .hero-advisor span{font-size:.9rem;opacity:.9}
+
+  /* Card advisor */
+  .card-advisor{display:flex;align-items:center;gap:16px;padding-bottom:18px;margin-bottom:18px;border-bottom:2px solid var(--silver)}
+  .card-advisor strong{display:block;font-size:1.25rem;color:var(--green-900)}
+  .card-advisor span{display:block;color:var(--muted);font-size:.9rem}
+  .card-advisor .wa-num{color:var(--green-600);font-weight:700}
+  .avatar.big{width:72px;height:72px;font-size:1.5rem;background:var(--green-700);color:var(--lime)}
+
+  /* Comparatif */
+  .vs{background:linear-gradient(180deg,#fff,#f2f5f3)}
+  .vs-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:22px;align-items:stretch}
+  .vs-col{background:#fff;border:2px solid #e1e7e4;border-radius:var(--radius);padding:30px 26px;position:relative}
+  .vs-col h3{font-size:1.4rem;color:var(--green-900);line-height:1.2}
+  .vs-col h3 small{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
+  .vs-rate{font-size:2rem;font-weight:800;color:var(--green-700);margin:16px 0;line-height:1.1}
+  .vs-rate span{display:block;font-size:.85rem;font-weight:500;color:var(--muted)}
+  .vs-rate.low{color:#c0392b;font-size:1.5rem}
+  .vs-col ul{list-style:none;display:grid;gap:10px}
+  .vs-col li{padding-left:30px;position:relative;font-size:.95rem}
+  .vs-col li::before{position:absolute;left:0;top:1px;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:.75rem;font-weight:800}
+  .vs-col li.ok::before{content:"✓";background:var(--lime);color:var(--green-900)}
+  .vs-col li.ko::before{content:"✕";background:#fde2df;color:#c0392b}
+  .vs-win{background:linear-gradient(160deg,var(--green-700),var(--green-900));color:#fff;border-color:var(--lime);transform:scale(1.04);box-shadow:0 24px 50px rgba(6,64,43,.3);z-index:1}
+  .vs-win h3{color:#fff}.vs-win h3 small{color:var(--lime-light)}
+  .vs-win .vs-rate{color:var(--lime);font-size:2.8rem}
+  .vs-win .vs-rate span{color:#fff;opacity:.85}
+  .vs-ribbon{position:absolute;top:-16px;left:50%;transform:translateX(-50%);background:var(--lime);color:var(--green-900);font-weight:800;font-size:.85rem;padding:6px 16px;border-radius:999px;white-space:nowrap}
+  .vs-table-wrap{margin-top:44px;overflow-x:auto;border-radius:var(--radius);box-shadow:0 14px 34px rgba(6,64,43,.1)}
+  .vs-table{width:100%;min-width:620px;border-collapse:collapse;background:#fff;font-size:.95rem}
+  .vs-table th,.vs-table td{padding:16px 18px;text-align:left;border-bottom:1px solid #e8ecea}
+  .vs-table th{background:var(--green-900);color:#fff;font-weight:700}
+  .vs-table th.hl{background:var(--lime);color:var(--green-900)}
+  .vs-table td.hl{background:#f6fadf;font-weight:700;color:var(--green-900)}
+  .vs-table td:first-child{font-weight:600}
+  .center{text-align:center;margin-top:36px}
+
+  /* Footer */
+  footer{background:var(--green-900);color:rgba(255,255,255,.75);padding:30px 0 100px;font-size:.82rem;text-align:center;border-top:1px solid rgba(255,255,255,.08)}
+  footer p+p{margin-top:6px}
+
+  /* Floating WhatsApp */
+  .wa-float{position:fixed;right:18px;bottom:18px;z-index:60;width:62px;height:62px;border-radius:50%;background:var(--wa);display:grid;place-items:center;box-shadow:0 10px 26px rgba(0,0,0,.3);animation:pulse-wa 2.4s infinite}
+  .wa-float svg{width:34px;height:34px;fill:#fff}
+  @keyframes pulse-wa{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 16px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+
+  /* Reveal animation */
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.visible{opacity:1;transform:none}
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:900px){
+    .hero{display:block;min-height:0}
+    .hero-grid,.compare-grid,.offer-grid{grid-template-columns:minmax(0,1fr)}
+    .compare-grid img{width:100%}
+    .vs-table{min-width:0;font-size:.74rem}
+    .vs-table th,.vs-table td{padding:10px 6px;overflow-wrap:anywhere}
+    .vs-table td:first-child,.vs-table th:first-child{width:27%;overflow-wrap:normal}
+    .hero{padding:44px 0 80px}
+    .hero-visual{max-width:420px;margin:0 auto}
+    .award{left:0}
+    .cards,.goals{grid-template-columns:1fr}
+    .compare-grid img{max-width:420px;margin:0 auto;order:2}
+    section{padding:64px 0}
+    .nav-name{display:none}
+    .vs-grid{grid-template-columns:1fr;gap:30px}
+    .vs-win{transform:none}
+  }
+  @media (max-width:420px){
+    .btn-wa-small{padding:9px 12px;font-size:.8rem}
+    .countdown div{min-width:0;flex:1}
+    .countdown b{font-size:1.5rem}
+    .btn-lime{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){
+    #splash{display:none}
+    *{animation:none!important;transition:none!important}
+    .reveal{opacity:1;transform:none}
+  }
+</style>
+</head>
+<body>
+
+<!-- Écran d'ouverture animé (disparaît tout seul, même sans JavaScript) -->
+<div id="splash" aria-hidden="true">
+  <div class="sp-logo"><span class="sp-wallet"></span>7ayya</div>
+  <div class="sp-sub">Votre Épargne vie</div>
+  <div class="sp-bar"><i></i></div>
+</div>
+
+<header>
+  <a class="topbar" href="#offre">
+    <span class="tb-long">📅 Souscrivez <strong>avant le 20/12/2026</strong> et soyez parmi les premiers à réserver le meilleur taux, quel que soit le montant</span>
+    <span class="tb-short">Réservez votre taux <strong>avant le 20/12</strong></span>
+    <span class="tb-cd" aria-label="Temps restant avant le 20/12/2026">⏳ <b id="tb-cd">--j --:--:--</b></span>
+  </a>
+  <div class="container nav">
+    <a class="brand" href="#top" aria-label="7ayya">
+      <span class="wallet" aria-hidden="true"></span>
+      <span>7ayya<small>Votre Épargne vie</small></span>
+    </a>
+    <div class="nav-advisor">
+      <span class="nav-name">Shiri Fares Hamza<small>Conseiller expert en assurance</small></span>
+      <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-wa-small js-wa">
+        <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><use href="#wa-icon"/></svg>
+        <span class="lbl-long">Cliquer pour une offre sans engagement</span><span class="lbl-short">Offre sans engagement</span>
+      </a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="badge">Le taux <span>le plus élevé</span> du marché</span>
+        <h1>Faites fructifier votre épargne et <em>gagnez doublement</em></h1>
+        <div class="rate">
+          <div class="big">7,68%<sup>*</sup></div>
+          <div class="lbl">de rendement NET<span>servi en 2025</span></div>
+        </div>
+        <p class="lead">Le meilleur taux de placement en Tunisie <strong>+</strong> un avantage fiscal exclusif pour payer moins d'impôt chaque année. Découvrez combien votre épargne peut vous rapporter.</p>
+        <div class="hero-ctas">
+          <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-lime pulse js-wa">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>
+            Consulter mon offre sans engagement
+          </a>
+          <span class="no-commit">100% gratuit, sans engagement</span>
+        </div>
+        <div class="hero-advisor">
+          <div class="avatar" aria-hidden="true">FH</div>
+          <div>
+            <strong>Shiri Fares Hamza</strong>
+            <span>Votre conseiller expert en assurance vous appelle et vous présente les meilleures offres adaptées à vos besoins.</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-visual">
+        <img src="Images/hero-520.jpg" srcset="Images/hero-520.jpg 520w, Images/hero-880.jpg 880w" sizes="(max-width:900px) 90vw, 480px" width="880" height="1168" fetchpriority="high" decoding="async" alt="7ayya – 7,68% de rendement net, le taux le plus élevé sur le marché">
+        <div class="award"><b>ÉLU<br>PRODUIT<br>DE L'ANNÉE</b>2022 · 2024 · 2025 · 2026</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SLOGAN -->
+  <div class="slogan reveal">
+    <p>Battez l'inflation et assurez un niveau de vie confortable pour vous et votre famille.<span>Votre argent mérite de travailler pour vous.</span></p>
+  </div>
+
+  <!-- COMPARATIF ÉPARGNE -->
+  <section id="comparatif" class="vs">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Le comparatif qui change tout</span>
+        <h2>L'épargne assurance 7ayya bat l'épargne bancaire… et même le CEA</h2>
+        <p>Avant de placer votre argent, comparez ce que vous gagnez vraiment.</p>
+      </div>
+
+      <div class="vs-grid">
+        <div class="vs-col vs-win reveal">
+          <div class="vs-ribbon">🏆 Le meilleur choix</div>
+          <h3>7ayya<small>Épargne assurance vie</small></h3>
+          <div class="vs-rate">7,68%*<span>net en 2025</span></div>
+          <ul>
+            <li class="ok"><b>Meilleur taux</b> de placement en Tunisie</li>
+            <li class="ok"><b>Exonéré</b> de la retenue à la source</li>
+            <li class="ok"><b>Avantage fiscal</b> : moins d'impôt chaque année</li>
+            <li class="ok"><b>Épargne disponible</b> à tout moment dès la 3<sup>e</sup> année</li>
+            <li class="ok">Capital + protection de votre famille</li>
+          </ul>
+        </div>
+
+        <div class="vs-col reveal">
+          <h3>Épargne bancaire<small>Compte d'épargne classique</small></h3>
+          <div class="vs-rate low">Taux très faible<span>souvent sous l'inflation</span></div>
+          <ul>
+            <li class="ko">Rendement très faible</li>
+            <li class="ko"><b>Soumis à la retenue à la source</b></li>
+            <li class="ko">Aucun avantage fiscal</li>
+            <li class="ko">Votre pouvoir d'achat s'érode avec l'inflation</li>
+          </ul>
+        </div>
+
+        <div class="vs-col reveal">
+          <h3>CEA<small>Compte Épargne en Actions</small></h3>
+          <div class="vs-rate low">Bloqué 25 ans !<span>votre argent est immobilisé</span></div>
+          <ul>
+            <li class="ko"><b>Placements bloqués</b> pendant de longues années</li>
+            <li class="ko">Rendement exposé aux aléas de la Bourse</li>
+            <li class="ko">Pas d'accès à votre argent en cas de besoin</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="vs-table-wrap reveal">
+        <table class="vs-table">
+          <thead>
+            <tr><th>Critère</th><th class="hl">7ayya</th><th>Épargne bancaire</th><th>CEA</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Taux de rendement</td><td class="hl">✅ Le meilleur en Tunisie (7,68%* net)</td><td>❌ Très faible</td><td>⚠️ Incertain</td></tr>
+            <tr><td>Retenue à la source</td><td class="hl">✅ Exonéré</td><td>❌ Soumis</td><td>—</td></tr>
+            <tr><td>Avantage fiscal</td><td class="hl">✅ Oui, chaque année</td><td>❌ Aucun</td><td>✅ Oui</td></tr>
+            <tr><td>Disponibilité de l'épargne</td><td class="hl">✅ À tout moment dès la 3<sup>e</sup> année</td><td>✅ Oui</td><td>❌ Bloquée 25 ans</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="center reveal">
+        <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-lime pulse js-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>
+          Je veux profiter de 7ayya – parler à Hamza
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- AVANTAGES -->
+  <section id="avantages">
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pourquoi choisir 7ayya ?</span>
+        <h2>Avec 7ayya, vous gagnez doublement</h2>
+        <p>Un rendement net parmi les plus élevés du marché et une économie d'impôt chaque année, pour bâtir un capital solide en toute sérénité.</p>
+      </div>
+      <div class="cards">
+        <article class="card reveal">
+          <span class="num">01</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
+          <h3>Le meilleur taux de placement en Tunisie</h3>
+          <p>7,68%* de rendement <strong>net</strong> servi en 2025. Un taux réel, pas un taux brut d'affichage.</p>
+          <span class="tag">Gain n°1 : le rendement</span>
+        </article>
+        <article class="card reveal">
+          <span class="num">02</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/><path d="M15 15l3 3"/></svg></div>
+          <h3>Payez moins d'impôt chaque année</h3>
+          <p>Profitez d'un avantage fiscal exclusif : vos versements réduisent votre impôt, année après année.</p>
+          <span class="tag">Gain n°2 : l'économie fiscale</span>
+        </article>
+        <article class="card reveal">
+          <span class="num">03</span>
+          <div class="icon"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 .9-4.5 4.3 1 6.3L12 16.6 6.5 19.5l1-6.3L3 8.9 9 8z"/></svg></div>
+          <h3>Un capital considérable pour vos projets</h3>
+          <p>Constituez progressivement une réserve solide pour votre retraite, les études de vos enfants ou vos projets d'avenir.</p>
+          <span class="tag">Votre avenir sécurisé</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COMPARAISON -->
+  <section class="compare">
+    <div class="container compare-grid">
+      <div class="reveal">
+        <span class="eyebrow">Taux brut ou taux net ?</span>
+        <h2>Ne vous fiez pas aux taux d'affichage</h2>
+        <p>La plupart des offres concurrentes communiquent un <strong>taux brut</strong>, sans déduire les frais de gestion. Une fois ces frais retirés, le rendement réel baisse… et reste <strong>très loin</strong> du taux <strong>net</strong> de 7ayya.</p>
+        <div class="bars" id="bars">
+          <div class="bar-row">
+            <div class="bar-label"><span>7ayya – taux NET 2025</span><span>7,68%*</span></div>
+            <div class="bar us"><i data-w="100%"><b>NET</b></i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Offres concurrentes – taux brut affiché</span><span>?</span></div>
+            <div class="bar them"><i data-w="78%">BRUT</i></div>
+          </div>
+          <div class="bar-row">
+            <div class="bar-label"><span>Offres concurrentes – après frais de gestion</span><span>?</span></div>
+            <div class="bar them-net"><i data-w="62%">réel</i></div>
+          </div>
+        </div>
+        <p class="note">Illustration indicative. Comparez toujours les rendements nets, frais déduits.</p>
+        <ul class="check-list">
+          <li>Un taux net, transparent et sans surprise</li>
+          <li>Exonéré de la retenue à la source</li>
+          <li>Épargne accessible à tout moment dès la 3<sup>e</sup> année</li>
+          <li>Élu Produit de l'Année 2022, 2024, 2025 et 2026</li>
+          <li>Un conseiller expert à votre écoute</li>
+        </ul>
+      </div>
+      <img class="reveal" src="Images/visuel-taux-600.jpg" width="600" height="750" decoding="async" alt="Faites fructifier votre épargne à 7,68% net en 2025 et profitez des avantages fiscaux" loading="lazy">
+    </div>
+  </section>
+
+  <!-- OBJECTIFS -->
+  <section>
+    <div class="container">
+      <div class="section-head reveal">
+        <span class="eyebrow">Pour l'avenir de ceux que vous aimez</span>
+        <h2>Un capital pour chaque grand projet de vie</h2>
+      </div>
+      <div class="goals">
+        <div class="goal reveal">
+          <div class="emoji" aria-hidden="true">🌴</div>
+          <h4>Une retraite confortable</h4>
+          <p>Complétez vos revenus et gardez votre niveau de vie après votre carrière.</p>
+        </div>
+        <div class="goal reveal">
+          <div class="emoji" aria-hidden="true">🎓</div>
+          <h4>Les études de vos enfants à l'étranger</h4>
+          <p>Offrez-leur les meilleures chances en préparant dès aujourd'hui leur avenir.</p>
+        </div>
+        <div class="goal reveal">
+          <div class="emoji" aria-hidden="true">🚀</div>
+          <h4>Vos projets d'avenir</h4>
+          <p>Logement, entreprise, voyage… financez vos ambitions avec un capital solide.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFRE / CTA -->
+  <section class="offer" id="offre">
+    <div class="container offer-grid">
+      <div class="reveal">
+        <span class="eyebrow" style="color:var(--lime)">Soyez parmi les premiers</span>
+        <h2>Souscrivez <em>avant le 20/12/2026</em> pour réserver le meilleur taux</h2>
+        <p>Soyez parmi les premiers à réserver le meilleur taux et à bénéficier de l'avantage fiscal, <strong>quel que soit le montant de votre placement</strong>.</p>
+        <div class="countdown" id="countdown" aria-live="polite">
+          <div><b id="cd-d">--</b><small>Jours</small></div>
+          <div><b id="cd-h">--</b><small>Heures</small></div>
+          <div><b id="cd-m">--</b><small>Min</small></div>
+          <div><b id="cd-s">--</b><small>Sec</small></div>
+        </div>
+        <div class="advisor">
+          <div class="avatar" aria-hidden="true">FH</div>
+          <div>
+            <strong>Shiri Fares Hamza</strong>
+            <span>Votre conseiller expert en assurance vous appelle et vous présente les meilleures offres adaptées à vos besoins.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-card reveal">
+        <div class="card-advisor">
+          <div class="avatar big" aria-hidden="true">FH</div>
+          <div>
+            <strong>Shiri Fares Hamza</strong>
+            <span>Conseiller expert en assurance</span>
+            <span class="wa-num">Cliquer pour une offre sans engagement</span>
+          </div>
+        </div>
+        <h3>Consultez votre offre personnalisée sans aucun engagement</h3>
+        <p>Un seul clic : la conversation WhatsApp avec Hamza s'ouvre automatiquement. Il vous rappelle et vous présente les meilleures offres adaptées à vos besoins.</p>
+        <div>
+          <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-wa js-wa">
+            <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 24l6.3-1.6c1.7.9 3.6 1.4 5.5 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.4z"/></svg>
+            Discuter avec Hamza sur WhatsApp
+          </a>
+          <div class="reassure"><span>Gratuit</span><span>Sans engagement</span><span>Réponse rapide</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2e visuel + rappel CTA -->
+  <section>
+    <div class="container compare-grid">
+      <img class="reveal" src="Images/visuel-arrosoir-600.jpg" width="600" height="750" decoding="async" alt="Épargnez à 7,68% net en 2025 pour l'avenir de ceux que vous aimez" loading="lazy">
+      <div class="reveal">
+        <span class="eyebrow">Commencez aujourd'hui</span>
+        <h2>Chaque jour compte pour faire grandir votre capital</h2>
+        <p>Plus vous commencez tôt, plus votre épargne travaille pour vous. Laissez Hamza vous présenter, gratuitement, la formule 7ayya la plus adaptée à votre situation.</p>
+        <br>
+        <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-lime pulse js-wa">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>
+          Consulter mon offre sans engagement
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <p><strong>7ayya – Votre Épargne vie</strong> · Conseiller : Shiri Fares Hamza · <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="js-wa" style="color:var(--lime)">Cliquer pour une offre sans engagement</a></p>
+    <p>*Taux de rendement net servi en 2025, hors frais sur encours. Les performances passées ne préjugent pas des performances futures. Avantage fiscal selon la législation en vigueur.</p>
+  </div>
+</footer>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa-icon" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.700 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 24l6.3-1.6c1.7.9 3.6 1.4 5.5 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.4z"/></symbol>
+</svg>
+
+<a class="wa-float js-wa" id="wa-float" href="https://wa.me/21623502362" aria-label="Contacter Hamza sur WhatsApp" target="_blank" rel="noopener">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.300-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.700.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 24l6.3-1.6c1.7.9 3.6 1.4 5.5 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.4z"/></svg>
+</a>
+
+<script>
+  // ---- Numéro WhatsApp de Hamza ----
+  var WA_NUMBER = "21623502362";
+
+  function buildMessage(nom, objectif){
+    var msg = "Bonjour Hamza 👋\nJe suis intéressé(e) par l'assurance épargne 7ayya (7,68% net + avantage fiscal) et je souhaite consulter une offre sans engagement avant le 20/12.";
+    if (nom) msg += "\n• Nom : " + nom;
+    if (objectif) msg += "\n• Objectif : " + objectif;
+    msg += "\nMerci de me rappeler.";
+    return msg;
+  }
+  function waLink(msg){ return "https://wa.me/" + WA_NUMBER + "?text=" + encodeURIComponent(msg); }
+
+  // Tous les boutons ouvrent directement la conversation WhatsApp avec Hamza (message pré-rempli)
+  var WA_URL = waLink(buildMessage("", ""));
+  document.querySelectorAll(".js-wa").forEach(function(a){
+    a.href = WA_URL;
+    a.addEventListener("click", function(){ notify("whatsapp", a.textContent.trim().slice(0, 60)); });
+  });
+
+  // ---- Notification Telegram (via la fonction serveur /api/notify : le token n'est jamais dans la page) ----
+  function notify(type, detail){
+    if (location.protocol.indexOf("http") !== 0) return; // pas de notification en test local
+    var data = JSON.stringify({ type: type, detail: detail || "", ref: document.referrer || "", lang: navigator.language || "" });
+    try {
+      if (navigator.sendBeacon) { navigator.sendBeacon("/api/notify", new Blob([data], { type: "application/json" })); return; }
+    } catch (e) {}
+    fetch("/api/notify", { method: "POST", headers: { "Content-Type": "application/json" }, body: data, keepalive: true }).catch(function(){});
+  }
+  // Une seule notification « visite » par session (évite les doublons si le client recharge la page)
+  var alreadyNotified = false;
+  try { alreadyNotified = sessionStorage.getItem("7ayya_visit") === "1"; sessionStorage.setItem("7ayya_visit", "1"); } catch (e) {}
+  if (!alreadyNotified) setTimeout(function(){ notify("visit"); }, 800);
+
+  // ---- Compte à rebours jusqu'au 20/12/2026 23:59 (heure de Tunis) ----
+  var deadline = new Date("2026-12-20T23:59:59+01:00").getTime();
+  function pad(n){ return String(n).padStart(2, "0"); }
+  function tick(){
+    var diff = Math.max(0, deadline - Date.now());
+    var d = Math.floor(diff / 86400000),
+        h = Math.floor(diff / 3600000) % 24,
+        m = Math.floor(diff / 60000) % 60,
+        s = Math.floor(diff / 1000) % 60;
+    document.getElementById("cd-d").textContent = pad(d);
+    document.getElementById("cd-h").textContent = pad(h);
+    document.getElementById("cd-m").textContent = pad(m);
+    document.getElementById("cd-s").textContent = pad(s);
+    document.getElementById("tb-cd").textContent = d + "j " + pad(h) + ":" + pad(m) + ":" + pad(s);
+  }
+  tick(); setInterval(tick, 1000);
+
+  // ---- Animations à l'apparition ----
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add("visible");
+      if (en.target.id === "bars" || en.target.contains(document.getElementById("bars"))) {
+        document.querySelectorAll("#bars i").forEach(function(i){ i.style.width = i.dataset.w; });
+      }
+      io.unobserve(en.target);
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+</script>
+</body>
+</html>
