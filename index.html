@@ -99,9 +99,41 @@
   .no-commit{font-size:.9rem;opacity:.85;display:flex;align-items:center;gap:6px}
   .no-commit::before{content:"✓";color:var(--lime);font-weight:800}
   .hero-visual{position:relative}
-  .hero-visual img{border-radius:var(--radius);box-shadow:0 30px 60px rgba(0,0,0,.4);transform:rotate(2deg);border:4px solid rgba(194,214,46,.5)}
-  .award{position:absolute;left:-22px;bottom:30px;background:var(--white);color:var(--green-900);border-radius:16px;padding:12px 16px;font-weight:700;font-size:.85rem;box-shadow:0 14px 30px rgba(0,0,0,.25);display:flex;align-items:center;gap:10px;transform:rotate(-3deg)}
-  .award b{background:#d6202a;color:#fff;border-radius:8px;padding:6px 8px;font-size:.7rem;line-height:1.1;text-align:center}
+  .hero-frame{position:relative;border-radius:var(--radius);overflow:hidden;box-shadow:0 30px 60px rgba(0,0,0,.4);border:4px solid rgba(194,214,46,.5)}
+  .hero-frame img{width:100%}
+  /* Badge « Élu produit de l'année » : sous l'affiche, sans la recouvrir */
+  .award{display:flex;align-items:center;gap:12px;width:max-content;max-width:100%;margin:22px auto 0;background:var(--white);color:var(--green-900);border-radius:16px;padding:10px 18px 10px 10px;font-weight:700;font-size:.95rem;box-shadow:0 14px 30px rgba(0,0,0,.25);animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) 2.1s both}
+  .award b{background:#d6202a;color:#fff;border-radius:8px;padding:6px 8px;font-size:.66rem;line-height:1.1;text-align:center}
+  .award small{display:block;font-size:.75rem;font-weight:600;color:var(--muted);letter-spacing:.5px}
+
+  /* ---------- Messages clés (taux, impôt, date) ---------- */
+  .keys{list-style:none;display:grid;gap:10px;margin:22px 0 28px;max-width:540px}
+  .keys li{display:flex;align-items:center;gap:12px;padding:11px 16px;border-radius:14px;background:rgba(255,255,255,.07);border:1px solid rgba(194,214,46,.35);font-size:1.05rem;position:relative;overflow:hidden;
+    animation:keyIn .7s cubic-bezier(.2,1.1,.3,1) both;animation-delay:calc(1.75s + var(--d) * .18s)}
+  .keys li::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.18) 50%,transparent 70%) no-repeat;background-size:250% 100%;background-position:150% 0;
+    animation:shine 4s ease-in-out infinite;animation-delay:calc(2.8s + var(--d) * .5s)}
+  .k-ico{font-size:1.3rem;flex-shrink:0;width:38px;height:38px;border-radius:10px;background:rgba(194,214,46,.16);display:grid;place-items:center}
+  .keys b{color:var(--lime);font-weight:800}
+  .keys .k-date{background:var(--lime);border-color:var(--lime);color:var(--green-900);font-weight:600}
+  .keys .k-date b{color:var(--green-900)}
+  .keys .k-date .k-ico{background:rgba(6,64,43,.12);animation:ring 2.8s ease-in-out 3s infinite}
+  @keyframes keyIn{from{opacity:0;transform:translateX(-30px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+  @keyframes ring{0%,80%,100%{transform:rotate(0)}84%{transform:rotate(-14deg)}88%{transform:rotate(12deg)}92%{transform:rotate(-8deg)}96%{transform:rotate(4deg)}}
+
+  /* ---------- Titres : apparition mot par mot ---------- */
+  [data-split] .w{display:inline-block;opacity:0;transform:translateY(.6em);filter:blur(8px)}
+  [data-split].go .w{animation:wordIn .65s cubic-bezier(.2,.9,.3,1) forwards;animation-delay:calc(var(--base,0s) + var(--i) * 55ms)}
+  @keyframes wordIn{to{opacity:1;transform:none;filter:none}}
+
+  /* ---------- Surlignage animé des mots importants ---------- */
+  .hl{background:linear-gradient(transparent 58%,rgba(194,214,46,.55) 58%) no-repeat;background-size:0% 100%;transition:background-size 1s cubic-bezier(.2,.8,.2,1) .35s;padding:0 2px;color:inherit}
+  .visible .hl,.hl.visible{background-size:100% 100%}
+  .offer .hl{background-image:linear-gradient(transparent 58%,rgba(194,214,46,.35) 58%)}
+
+  /* Le taux brille avec un reflet qui le traverse */
+  .rate .big{background:linear-gradient(100deg,var(--lime) 40%,#f4ffb0 50%,var(--lime) 60%);background-size:300% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent;animation:textShine 4s ease-in-out 3s infinite}
+  .rate .big sup{color:var(--lime);-webkit-text-fill-color:var(--lime)}
+  @keyframes textShine{0%{background-position:100% 0}40%,100%{background-position:0 0}}
 
   /* ---------- Slogan band ---------- */
   .slogan{background:var(--lime);color:var(--green-900);padding:28px 0;text-align:center;position:relative;margin-top:-34px;z-index:2;width:min(1000px,100% - 32px);margin-inline:auto;border-radius:var(--radius);box-shadow:0 18px 40px rgba(6,64,43,.25)}
@@ -193,13 +225,11 @@
   @keyframes load{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 
   /* Entrée animée du contenu principal, juste après le splash */
-  .hero .badge,.hero h1,.hero .rate,.hero .lead,.hero .hero-ctas,.hero .hero-advisor{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
+  .hero .badge,.hero .rate,.hero .hero-ctas,.hero .hero-advisor{animation:fadeUp .7s cubic-bezier(.2,.8,.2,1) both}
   .hero .badge{animation-delay:1.3s}
-  .hero h1{animation-delay:1.4s}
-  .hero .rate{animation-delay:1.5s}
-  .hero .lead{animation-delay:1.6s}
-  .hero .hero-ctas{animation-delay:1.7s}
-  .hero .hero-advisor{animation-delay:1.8s}
+  .hero .rate{animation-delay:1.55s}
+  .hero .hero-ctas{animation-delay:2.3s}
+  .hero .hero-advisor{animation-delay:2.45s}
   .hero-visual{animation:heroImg .9s cubic-bezier(.2,.8,.2,1) 1.45s both}
   .star-logo{animation:popIn .6s cubic-bezier(.2,1.4,.4,1) 1.3s both}
 
@@ -217,9 +247,9 @@
 
   /* ---------- Animations des images ---------- */
   /* Affiche principale : flotte doucement + reflet lumineux */
-  .hero-visual img{animation:float 6s ease-in-out 2.4s infinite}
+  .hero-frame{transform:rotate(2deg);animation:float 6s ease-in-out 2.4s infinite}
   @keyframes float{0%,100%{transform:rotate(2deg) translateY(0)}50%{transform:rotate(1deg) translateY(-12px)}}
-  .hero-visual::after{content:"";position:absolute;inset:0;border-radius:var(--radius);pointer-events:none;transform:rotate(2deg);
+  .hero-frame::after{content:"";position:absolute;inset:0;pointer-events:none;
     background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%) no-repeat;background-size:250% 100%;background-position:150% 0;animation:shine 5s ease-in-out 2.6s infinite}
   @keyframes shine{0%{background-position:150% 0}35%,100%{background-position:-60% 0}}
 
@@ -233,8 +263,7 @@
   .pic.reveal.visible{transform:none}
   .pic:hover img,.pic:active img{transform:scale(1.05)}
   @keyframes heroImg{from{opacity:0;transform:translateY(40px) scale(.94)}to{opacity:1;transform:none}}
-  .rate .big{display:inline-block;animation:glow 2.6s ease-in-out 2.2s infinite}
-  @keyframes glow{50%{text-shadow:0 0 28px rgba(194,214,46,.55)}}
+  .rate .big{display:inline-block;animation:textShine 4s ease-in-out 3.3s infinite;filter:drop-shadow(0 0 18px rgba(194,214,46,.35))}
 
   /* Plein écran : la première vue remplit tout l'écran du téléphone */
   .hero{min-height:calc(100vh - 110px);min-height:calc(100svh - 110px);display:flex;align-items:center}
@@ -316,7 +345,8 @@
     .vs-table td:first-child,.vs-table th:first-child{width:27%;overflow-wrap:normal}
     .hero{padding:44px 0 80px}
     .hero-visual{max-width:420px;margin:0 auto}
-    .award{left:0}
+    .keys li{font-size:.95rem;padding:9px 12px}
+    .k-ico{width:34px;height:34px;font-size:1.1rem}
     .cards,.goals{grid-template-columns:1fr}
     .compare-grid img{max-width:420px;margin:0 auto;order:2}
     section{padding:64px 0}
@@ -377,12 +407,16 @@
     <div class="container hero-grid">
       <div>
         <span class="badge">Le taux <span>le plus élevé</span> du marché</span>
-        <h1>Faites fructifier votre épargne et <em>gagnez doublement</em></h1>
+        <h1 data-split>Faites fructifier votre épargne et <em>gagnez doublement</em></h1>
         <div class="rate">
-          <div class="big">7,68%<sup>*</sup></div>
+          <div class="big"><span id="rate-num">7,68</span>%<sup>*</sup></div>
           <div class="lbl">de rendement NET<span>servi en 2025</span></div>
         </div>
-        <p class="lead">Le meilleur taux de placement en Tunisie <strong>+</strong> un avantage fiscal exclusif pour payer moins d'impôt chaque année. Découvrez combien votre épargne peut vous rapporter.</p>
+        <ul class="keys" aria-label="Les avantages clés">
+          <li style="--d:0"><span class="k-ico">🏆</span><span class="k-txt">Le <b>meilleur taux</b> de placement en Tunisie</span></li>
+          <li style="--d:1"><span class="k-ico">💰</span><span class="k-txt"><b>Payez moins d'impôt</b> chaque année</span></li>
+          <li style="--d:2" class="k-date"><span class="k-ico">📅</span><span class="k-txt">Souscrivez <b>avant le 20/12/2026</b></span></li>
+        </ul>
         <div class="hero-ctas">
           <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-lime pulse js-wa">
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>
@@ -399,8 +433,10 @@
         </div>
       </div>
       <div class="hero-visual">
-        <img src="Images/hero-520.jpg" srcset="Images/hero-520.jpg 520w, Images/hero-880.jpg 880w" sizes="(max-width:900px) 90vw, 480px" width="880" height="1168" fetchpriority="high" decoding="async" alt="7ayya – 7,68% de rendement net, le taux le plus élevé sur le marché">
-        <div class="award"><b>ÉLU<br>PRODUIT<br>DE L'ANNÉE</b>2022 · 2024 · 2025 · 2026</div>
+        <div class="hero-frame">
+          <img src="Images/hero-520.jpg" srcset="Images/hero-520.jpg 520w, Images/hero-880.jpg 880w" sizes="(max-width:900px) 90vw, 480px" width="880" height="1168" fetchpriority="high" decoding="async" alt="7ayya – 7,68% de rendement net, le taux le plus élevé sur le marché">
+        </div>
+        <div class="award"><b>ÉLU<br>PRODUIT<br>DE L'ANNÉE</b><span>4 fois récompensé<small>2022 · 2024 · 2025 · 2026</small></span></div>
       </div>
     </div>
   </section>
@@ -415,7 +451,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Le comparatif qui change tout</span>
-        <h2>L'épargne assurance 7ayya bat l'épargne bancaire… et même le CEA</h2>
+        <h2 data-split>L'épargne assurance 7ayya bat l'épargne bancaire… et même le CEA</h2>
         <p>Avant de placer votre argent, comparez ce que vous gagnez vraiment.</p>
       </div>
 
@@ -425,9 +461,9 @@
           <h3>7ayya<small>Épargne assurance vie</small></h3>
           <div class="vs-rate">7,68%*<span>net en 2025</span></div>
           <ul>
-            <li class="ok"><b>Meilleur taux</b> de placement en Tunisie</li>
+            <li class="ok"><b class="hl">Meilleur taux</b> de placement en Tunisie</li>
             <li class="ok"><b>Exonéré</b> de la retenue à la source</li>
-            <li class="ok"><b>Avantage fiscal</b> : moins d'impôt chaque année</li>
+            <li class="ok"><b class="hl">Avantage fiscal</b> : moins d'impôt chaque année</li>
             <li class="ok"><b>Épargne disponible</b> à tout moment dès la 3<sup>e</sup> année</li>
             <li class="ok">Capital + protection de votre famille</li>
           </ul>
@@ -472,7 +508,7 @@
       <div class="center reveal">
         <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-lime pulse js-wa">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>
-          Je veux profiter de 7ayya – parler à Hamza
+          Je veux profiter de 7ayya – recevoir mon offre
         </a>
       </div>
     </div>
@@ -483,21 +519,21 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Pourquoi choisir 7ayya ?</span>
-        <h2>Avec 7ayya, vous gagnez doublement</h2>
+        <h2 data-split>Avec 7ayya, vous gagnez doublement</h2>
         <p>Un rendement net parmi les plus élevés du marché et une économie d'impôt chaque année, pour bâtir un capital solide en toute sérénité.</p>
       </div>
       <div class="cards">
         <article class="card reveal">
           <span class="num">01</span>
           <div class="icon"><svg viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg></div>
-          <h3>Le meilleur taux de placement en Tunisie</h3>
+          <h3>Le <span class="hl">meilleur taux</span> de placement en Tunisie</h3>
           <p>7,68%* de rendement <strong>net</strong> servi en 2025. Un taux réel, pas un taux brut d'affichage.</p>
           <span class="tag">Gain n°1 : le rendement</span>
         </article>
         <article class="card reveal">
           <span class="num">02</span>
           <div class="icon"><svg viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 11h8M8 15h4"/><path d="M15 15l3 3"/></svg></div>
-          <h3>Payez moins d'impôt chaque année</h3>
+          <h3><span class="hl">Payez moins d'impôt</span> chaque année</h3>
           <p>Profitez d'un avantage fiscal exclusif : vos versements réduisent votre impôt, année après année.</p>
           <span class="tag">Gain n°2 : l'économie fiscale</span>
         </article>
@@ -517,7 +553,7 @@
     <div class="container compare-grid">
       <div class="reveal">
         <span class="eyebrow">Taux brut ou taux net ?</span>
-        <h2>Ne vous fiez pas aux taux d'affichage</h2>
+        <h2 data-split>Ne vous fiez pas aux taux d'affichage</h2>
         <p>La plupart des offres concurrentes communiquent un <strong>taux brut</strong>, sans déduire les frais de gestion. Une fois ces frais retirés, le rendement réel baisse… et reste <strong>très loin</strong> du taux <strong>net</strong> de 7ayya.</p>
         <div class="bars" id="bars">
           <div class="bar-row">
@@ -551,7 +587,7 @@
     <div class="container">
       <div class="section-head reveal">
         <span class="eyebrow">Pour l'avenir de ceux que vous aimez</span>
-        <h2>Un capital pour chaque grand projet de vie</h2>
+        <h2 data-split>Un capital pour chaque grand projet de vie</h2>
       </div>
       <div class="goals">
         <div class="goal reveal">
@@ -578,8 +614,8 @@
     <div class="container offer-grid">
       <div class="reveal">
         <span class="eyebrow" style="color:var(--lime)">Soyez parmi les premiers</span>
-        <h2>Souscrivez <em>avant le 20/12/2026</em> pour réserver le meilleur taux</h2>
-        <p>Soyez parmi les premiers à réserver le meilleur taux et à bénéficier de l'avantage fiscal, <strong>quel que soit le montant de votre placement</strong>.</p>
+        <h2>Souscrivez <em class="hl">avant le 20/12/2026</em> pour réserver le meilleur taux</h2>
+        <p>Soyez parmi les premiers à réserver <span class="hl">le meilleur taux</span> et à bénéficier de l'avantage fiscal, <strong>quel que soit le montant de votre placement</strong>.</p>
         <div class="countdown" id="countdown" aria-live="polite">
           <div><b id="cd-d">--</b><small>Jours</small></div>
           <div><b id="cd-h">--</b><small>Heures</small></div>
@@ -605,11 +641,11 @@
           </div>
         </div>
         <h3>Consultez votre offre personnalisée sans aucun engagement</h3>
-        <p>Un seul clic : la conversation WhatsApp avec Hamza s'ouvre automatiquement. Il vous rappelle et vous présente les meilleures offres adaptées à vos besoins.</p>
+        <p>Un seul clic : votre conseiller expert vous répond directement sur WhatsApp et vous présente les meilleures offres adaptées à vos besoins.</p>
         <div>
           <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-wa js-wa">
             <svg viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 24l6.3-1.6c1.7.9 3.6 1.4 5.5 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.4z"/></svg>
-            Discuter avec Hamza sur WhatsApp
+            Recevoir mon offre sur WhatsApp
           </a>
           <div class="reassure"><span>Gratuit</span><span>Sans engagement</span><span>Réponse rapide</span></div>
         </div>
@@ -623,8 +659,8 @@
       <div class="pic reveal pic-left"><img src="Images/visuel-arrosoir-600.jpg" width="600" height="750" decoding="async" alt="Épargnez à 7,68% net en 2025 pour l'avenir de ceux que vous aimez" loading="lazy"></div>
       <div class="reveal">
         <span class="eyebrow">Commencez aujourd'hui</span>
-        <h2>Chaque jour compte pour faire grandir votre capital</h2>
-        <p>Plus vous commencez tôt, plus votre épargne travaille pour vous. Laissez Hamza vous présenter, gratuitement, la formule 7ayya la plus adaptée à votre situation.</p>
+        <h2 data-split>Chaque jour compte pour faire grandir votre capital</h2>
+        <p>Plus vous commencez tôt, plus votre épargne travaille pour vous. Laissez votre conseiller expert vous présenter, gratuitement, la formule 7ayya la plus adaptée à votre situation.</p>
         <br>
         <a href="https://wa.me/21623502362" target="_blank" rel="noopener" class="btn btn-lime pulse js-wa">
           <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><use href="#wa-icon"/></svg>
@@ -646,7 +682,7 @@
   <symbol id="wa-icon" viewBox="0 0 24 24"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.700 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 24l6.3-1.6c1.7.9 3.6 1.4 5.5 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.4z"/></symbol>
 </svg>
 
-<a class="wa-float js-wa" id="wa-float" href="https://wa.me/21623502362" aria-label="Contacter Hamza sur WhatsApp" target="_blank" rel="noopener">
+<a class="wa-float js-wa" id="wa-float" href="https://wa.me/21623502362" aria-label="Contacter un conseiller sur WhatsApp" target="_blank" rel="noopener">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.300-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.700.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4C2.7 15.6 2.2 13.8 2.2 12 2.2 6.6 6.6 2.2 12 2.2c2.6 0 5.1 1 6.9 2.9 1.8 1.8 2.9 4.3 2.9 6.9 0 5.4-4.4 9.8-9.8 9.8zm8.3-18.1C18.1 1.5 15.1.3 12 .3 5.5.3.3 5.5.3 12c0 2.1.5 4.1 1.6 5.9L.2 24l6.3-1.6c1.7.9 3.6 1.4 5.5 1.4 6.5 0 11.7-5.2 11.7-11.7 0-3.1-1.2-6.1-3.4-8.4z"/></svg>
 </a>
 
@@ -701,11 +737,56 @@
   }
   tick(); setInterval(tick, 1000);
 
+  var reduceMotion = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- Titres : découpage en mots pour une apparition mot par mot ----
+  function splitWords(el){
+    var i = 0;
+    (function walk(node){
+      Array.prototype.slice.call(node.childNodes).forEach(function(n){
+        if (n.nodeType === 3) {
+          var frag = document.createDocumentFragment();
+          n.textContent.split(/(\s+)/).forEach(function(part){
+            if (!part) return;
+            if (/^\s+$/.test(part)) { frag.appendChild(document.createTextNode(part)); return; }
+            var s = document.createElement("span"); s.className = "w"; s.style.setProperty("--i", i++); s.textContent = part;
+            frag.appendChild(s);
+          });
+          node.replaceChild(frag, n);
+        } else if (n.nodeType === 1) walk(n);
+      });
+    })(el);
+  }
+  if (!reduceMotion) {
+    document.querySelectorAll("[data-split]").forEach(splitWords);
+    var heroTitle = document.querySelector(".hero h1[data-split]");
+    if (heroTitle) { heroTitle.style.setProperty("--base", "1.4s"); heroTitle.classList.add("go"); }
+  }
+
+  // ---- Le taux défile de 0 à 7,68 % juste après l'écran d'ouverture ----
+  (function(){
+    var el = document.getElementById("rate-num");
+    if (!el || reduceMotion) return;
+    var target = 7.68, start = null, dur = 1600;
+    el.textContent = "0,00";
+    setTimeout(function(){
+      requestAnimationFrame(function step(t){
+        if (!start) start = t;
+        var p = Math.min(1, (t - start) / dur), e = 1 - Math.pow(1 - p, 4);
+        el.textContent = (target * e).toFixed(2).replace(".", ",");
+        if (p < 1) requestAnimationFrame(step);
+      });
+    }, 1550);
+    // Sécurité : la valeur finale s'affiche toujours, même si l'animation est interrompue
+    setTimeout(function(){ el.textContent = "7,68"; }, 1550 + dur + 150);
+  })();
+
   // ---- Animations à l'apparition ----
   var io = new IntersectionObserver(function(entries){
     entries.forEach(function(en){
       if (!en.isIntersecting) return;
       en.target.classList.add("visible");
+      en.target.querySelectorAll("[data-split]").forEach(function(h){ h.classList.add("go"); });
       if (en.target.id === "bars" || en.target.contains(document.getElementById("bars"))) {
         document.querySelectorAll("#bars i").forEach(function(i){ i.style.width = i.dataset.w; });
       }
